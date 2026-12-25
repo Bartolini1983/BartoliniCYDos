@@ -1,0 +1,11 @@
+# BartoliniCYDos - plan (zachowujemy w kolejnych wersjach)
+- Styl iOS + Steam Deck; pion i poziom, zapamiętanie orientacji.
+- CYD jako dodatkowy ekran/kontroler telefonu.
+- Deep Sleep, przyszła bateria, 32 GB microSD.
+- FlightTracker: prawdziwe samoloty; StormTracker: prawdziwe burze/opady/wyładowania; dowolna lokalizacja.
+- BartoliniMap: mapa samolotów, burz i pozycji sparowanych CYD, ze źródłem i czasem lokalizacji.
+- BartoliniLink: wiadomości i pozycje CYD, Wi-Fi, hotspot, ESP-NOW i synchronizacja poza LAN.
+- Smart Home: Tuya / Home Assistant; Spotify; wspólna lista zakupów; pogoda; powiadomienia.
+- Gry: Doom, Snake, Tetris, Pong, Tamagotchi i inne.
+- Duże paczki, ale niezależne moduły i historia zmian Git. Bez przebudowy całości przy małej zmianie.
+- v0.1.1: działający szkielet menu, lokalna lista, SD test, orientacja, XPT2046, Wi-Fi scan, Deep Sleep. Integracje zewnętrzne jeszcze nie działają.

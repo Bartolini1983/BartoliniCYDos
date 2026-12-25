@@ -1,4 +1,11 @@
 # Historia zmian
+## v0.3.0
+- Nowy pulpit z dwoma roznymi kompozycjami CYD Modern i Amber Cockpit.
+- Open-Meteo: realna pogoda i odswiezanie co 15 minut.
+- NTP zegar, ekran pogody, obsluga offline i brak udawanych danych.
+- Network.h poprawiony na BartoliniNetwork.h.
+
+# Historia zmian
 ## v0.2.0
 - Dwa motywy i zapamiętywanie wyboru.
 - WiFi scan, wybór SSID, klawiatura ekranowa, zapamiętywanie do 3 udanych sieci, auto-join ostatniej.

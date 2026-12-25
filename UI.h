@@ -3,14 +3,45 @@ void txt(String s,int x,int y,uint16_t c=WHITE,int font=2){tft.setTextColor(c,BG
 void box(String s,int x,int y,int w,int h,bool active=false){uint16_t c=active?ACCENT:PANEL;tft.fillRoundRect(x,y,w,h,7,c);tft.drawRoundRect(x,y,w,h,7,active?ACCENT:BORDER);tft.setTextColor(active?BG:WHITE,c);tft.drawCentreString(s,x+w/2,y+h/2-8,2);}
 void head(String s){tft.fillScreen(BG);tft.fillRect(0,0,tft.width(),33,PANEL);tft.setTextColor(WHITE,PANEL);tft.drawString("<",9,8,2);tft.drawCentreString(s,tft.width()/2,8,2);tft.drawFastHLine(0,33,tft.width(),ACCENT);}
 const char* const NAMES[]={"Pogoda","Smart Home","Spotify","Zakupy","FlightRadar","StormRadar","BartoliniMap","Wiadomosci","Gry","Wi-Fi","Ustawienia","System"};
-const Screen PAGES[]={RADAR,SMART,SPOTIFY,SHOP,RADAR,RADAR,MAP,MESSAGES,GAMES,NETWORK,SETTINGS,SYSTEM};
+const Screen PAGES[]={WEATHER,SMART,SPOTIFY,SHOP,RADAR,RADAR,MAP,MESSAGES,GAMES,NETWORK,SETTINGS,SYSTEM};
+// Two genuinely different dashboard layouts, sharing one app design system.
+void weatherPanel(int x,int y,int w,int h){
+ tft.fillRoundRect(x,y,w,h,11,PANEL);tft.drawRoundRect(x,y,w,h,11,ACCENT);
+ txt(String(CITIES[city]),x+11,y+9,ACCENT);
+ if(weather.valid){
+  txt(String(weather.temp,1)+" C",x+11,y+31,WHITE,4);
+  txt(weatherCondition(),x+11,y+h-24,MUTED,2);
+ }else{
+  txt("-- C",x+11,y+31,WHITE,4);
+  txt(WiFi.status()==WL_CONNECTED?"Loading weather":"Wi-Fi offline",x+11,y+h-24,MUTED,1);
+ }
+}
+void topBar(){
+ int w=tft.width();tft.fillRect(0,0,w,29,PANEL);
+ tft.fillRect(0,27,w,2,ACCENT);
+ txt("BartoliniCYDos",8,7,WHITE,2);
+ String right=weatherClock()+" "+(WiFi.status()==WL_CONNECTED?"WiFi":"OFF");
+ tft.setTextColor(ACCENT,PANEL);tft.drawRightString(right,w-7,7,2);
+}
 void drawHome(){
- screen=HOME;int w=tft.width(),h=tft.height();tft.fillScreen(BG);
- tft.fillRoundRect(5,4,w-10,43,8,PANEL);txt("BartoliniCYDos",12,9,ACCENT);txt(String(CITIES[city])+" | "+(WiFi.status()==WL_CONNECTED?"WiFi ON":"offline"),12,29,MUTED,1);
- int cols=rotation?4:3,rows=rotation?3:4,gap=4,top=50;
- int cw=(w-gap*(cols+1))/cols,ch=(h-top-22-gap*(rows+1))/rows;
- for(int i=0;i<12;i++)box(NAMES[i],gap+(i%cols)*(cw+gap),top+gap+(i/cols)*(ch+gap),cw,ch);
- txt("v0.2.0  |  "+String(theme?"Amber":"Modern"),8,h-17,MUTED,1);
+ screen=HOME;int w=tft.width(),h=tft.height();tft.fillScreen(BG);topBar();
+ if(rotation==1){
+  if(theme==0){
+   weatherPanel(7,36,165,105);
+   box("Zakupy",180,36,133,49);box("Radar",180,92,133,49);
+   box("Gry",7,149,306,39);
+  }else{
+   weatherPanel(7,36,182,151);
+   box("Mapa",196,36,117,45);box("Zakupy",196,89,117,45);box("Gry",196,142,117,45);
+  }
+  const char* nav[]={"Start","Mapa","Wi-Fi","Gry","Menu"};
+  int cell=w/5;for(int i=0;i<5;i++)box(nav[i],i*cell+2,h-45,cell-4,39,i==0);
+ }else{
+  weatherPanel(7,36,w-14,112);
+  box("Zakupy",7,155,(w-21)/2,48);box("Radar",14+(w-21)/2,155,(w-21)/2,48);
+  box("Gry",7,210,(w-21)/2,43);box("Ustaw.",14+(w-21)/2,210,(w-21)/2,43);
+  const char* nav[]={"Start","Mapa","Wi-Fi","Menu"};int cell=w/4;for(int i=0;i<4;i++)box(nav[i],i*cell+2,h-40,cell-4,35,i==0);
+ }
 }
 void drawKeyboard(){
  int w=tft.width(),h=tft.height();head(returnScreen==NETWORK?"Haslo Wi-Fi":"Nowy produkt");
@@ -28,9 +59,17 @@ void drawKeyboard(){
 void drawCurrent(){
  if(screen==HOME){drawHome();return;}if(screen==KEYBOARD){drawKeyboard();return;}
  int w=tft.width(),h=tft.height();String title="Application";
- switch(screen){case SETTINGS:title="Ustawienia";break;case SHOP:title="Zakupy";break;case NETWORK:title="Wi-Fi";break;case SYSTEM:title="System";break;case RADAR:title="Radar";break;case MAP:title="BartoliniMap";break;case SMART:title="Smart Home";break;case SPOTIFY:title="Spotify";break;case GAMES:title="Gry";break;case MESSAGES:title="BartoliniLink";break;default:break;}
+ switch(screen){case WEATHER:title="Pogoda";break;case SETTINGS:title="Ustawienia";break;case SHOP:title="Zakupy";break;case NETWORK:title="Wi-Fi";break;case SYSTEM:title="System";break;case RADAR:title="Radar";break;case MAP:title="BartoliniMap";break;case SMART:title="Smart Home";break;case SPOTIFY:title="Spotify";break;case GAMES:title="Gry";break;case MESSAGES:title="BartoliniLink";break;default:break;}
  head(title);
- if(screen==SETTINGS){
+ if(screen==WEATHER){
+  weatherPanel(7,40,w-14,88);
+  if(weather.valid){
+   txt("Odczuwalna: "+String(weather.feels,1)+" C",9,133);
+   txt("Wilgotnosc: "+String(weather.humidity)+"%",9,157);
+   txt("Wiatr: "+String(weather.wind,1)+" km/h",9,181);
+   txt("Max/Min: "+String(weather.high,0)+"/"+String(weather.low,0)+" C",9,205);
+  }else txt(weather.error,9,142,MUTED);
+ }else if(screen==SETTINGS){
   box(String("Motyw: ")+(theme?"Amber Cockpit":"CYD Modern"),7,40,w-14,37,true);
   box(rotation?"Orientacja: poziom":"Orientacja: pion",7,81,w-14,37);
   box("Kalibracja dotyku",7,122,w-14,37);
@@ -74,14 +113,27 @@ void keyboardTap(uint16_t x,uint16_t y){
 }
 void tap(uint16_t x,uint16_t y){
  int w=tft.width(),h=tft.height();if(screen==KEYBOARD){keyboardTap(x,y);return;}
- if(screen==HOME){int cols=rotation?4:3,rows=rotation?3:4,gap=4,top=50;int cw=(w-gap*(cols+1))/cols,ch=(h-top-22-gap*(rows+1))/rows;if(x<gap||y<top+gap)return;int col=(x-gap)/(cw+gap),row=(y-top-gap)/(ch+gap);if(col<cols&&row<rows){int i=row*cols+col;if(i<12){screen=PAGES[i];drawCurrent();}}return;}
+ if(screen==HOME){
+ if(rotation==1){
+  if(y>=h-45){int n=min(4,(int)x*5/w);screen=(n==0?HOME:n==1?MAP:n==2?NETWORK:n==3?GAMES:SETTINGS);}
+  else if(theme==0){screen=(x<175&&y<145?WEATHER:x>=175&&y<88?SHOP:x>=175&&y<145?RADAR:GAMES);}
+  else{screen=(x<192?WEATHER:y<85?MAP:y<139?SHOP:GAMES);}
+ }else{
+  if(y>=h-40){int n=min(3,(int)x*4/w);screen=(n==0?HOME:n==1?MAP:n==2?NETWORK:SETTINGS);}
+  else if(y<150)screen=WEATHER;
+  else if(y<207)screen=x<w/2?SHOP:RADAR;
+  else screen=x<w/2?GAMES:SETTINGS;
+ }
+ drawCurrent();return;
+}
  if(y<35){drawHome();return;}
- if(screen==SETTINGS){if(y>=40&&y<77){theme=!theme;prefs.putUChar("theme",theme);setTheme();drawCurrent();}
+ if(screen==WEATHER){if(y>=40&&y<128){requestWeather();drawCurrent();}}
+ else if(screen==SETTINGS){if(y>=40&&y<77){theme=!theme;prefs.putUChar("theme",theme);setTheme();drawCurrent();}
  else if(y>=81&&y<118){rotation=1-rotation;prefs.putUChar("rotation",rotation);tft.setRotation(rotation);ts.setRotation(rotation);if(!loadCalibration())calibrateTouch();drawCurrent();}
  else if(y>=122&&y<159){calibrateTouch();drawCurrent();}else if(y>=163&&y<200)sleepNow();}
  else if(screen==SHOP){if(y>=h-43){if(shopCount<12)startKeyboard(SHOP);}
  else if(y>=38){int i=(y-38)/25;if(i<shopCount&&i<6){checked[i]=!checked[i];saveShop();drawCurrent();}}}
- else if(screen==MAP&&y>=138&&y<177){city=(city+1)%CITY_COUNT;prefs.putUChar("city",city);drawCurrent();}
+ else if(screen==MAP&&y>=138&&y<177){city=(city+1)%CITY_COUNT;prefs.putUChar("city",city);resetWeather();drawCurrent();}
  else if(screen==NETWORK){if(y>=h-33){if(x<w/3){head("Wi-Fi");txt("Skanowanie...",8,50);scanNetworks();drawCurrent();}else if(x<2*w/3){networkScroll=(networkScroll+1)%max(1,networkCount);drawCurrent();}else{forgetNetworks();networkCount=0;drawCurrent();}}
  else if(y>=75){int idx=networkScroll+(y-75)/29;if(idx>=0&&idx<networkCount)startKeyboard(NETWORK,networkNames[idx]);}}
 }

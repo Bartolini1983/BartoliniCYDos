@@ -1,3 +1,7 @@
+# BartoliniCYDos v0.3.0
+
+**Paczka oparta na v0.2.0 z zachowaniem WiFi Manager, NVS, dotyku, SD test i Deep Sleep.**
+
 # BartoliniCYDos v0.2.0 - duża paczka integracyjna
 
 ## Instalacja
@@ -24,3 +28,13 @@
 
 ## GitHub Desktop
 Zachowaj działającą wersję `v0.1.1` w historii Git. Po weryfikacji nowego projektu zrób commit `BartoliniCYDos v0.2.0`, a po udanym wgraniu `Push origin`. Nie dodawaj sekretów do repozytorium.
+
+## Pogoda na zywo i nowy interfejs
+- Dwa rozne uklady pulpitu: CYD Modern (turkus) i Amber Cockpit (bursztyn), osobne ulozenie paneli, a nie tylko kolory.
+- Pogoda pobierana z Open-Meteo przez HTTPS, co 15 minut, z aktualna temperatura, odczuwalna, wilgotnoscia, wiatrem i dziennym max/min. Ekran Pogoda: dotkniecie panelu odswieza dane.
+- NTP synchronizuje zegar po uzyskaniu Wi-Fi. Domyslna strefa Europe/Warsaw. Dane Open-Meteo sa prognoza modelowa, nie odczytem stacji na dachu.
+- Miasta: Gdynia, Sopot, Warszawa, Krakow, Gdansk; zmiana miasta w BartoliniMap resetuje dane pogodowe.
+- Wymaga biblioteki HTTPClient/WiFiClientSecure z pakietu ESP32, nie wymaga ArduinoJson ani LVGL.
+- **Uwaga bezpieczenstwa:** dla uproszczenia prototypu klient HTTPS uzywa `setInsecure()` (brak weryfikacji certyfikatu serwera). Przed wdrozeniem danych wrazliwych nalezy wdrozyc weryfikacje certyfikatow. Nie wysylamy hasel WiFi do Open-Meteo.
+- Nie ma jeszcze rzeczywistych danych lotniczych, burzowych, Tuya, Spotify ani Doom. Te moduly nie udaja, ze sa aktywne.
+- Kod wymaga kompilacji i testu na Twojej CYD. Nie usuwaj dzialajacej wersji z historii Git.

@@ -3,7 +3,7 @@ TFT_eSPI tft;
 SPIClass touchSPI(VSPI),sdSPI(VSPI);
 XPT2046_Touchscreen ts(TP_CS,TP_IRQ);
 Preferences prefs;
-enum Screen {HOME,SETTINGS,SHOP,NETWORK,SYSTEM,RADAR,MAP,SMART,SPOTIFY,GAMES,MESSAGES,KEYBOARD};
+enum Screen {HOME,WEATHER,SETTINGS,SHOP,NETWORK,SYSTEM,RADAR,MAP,SMART,SPOTIFY,GAMES,MESSAGES,KEYBOARD};
 Screen screen=HOME,returnScreen=HOME;
 uint8_t rotation=1,city=0,theme=0;
 bool sdOK=false,idleScreen=false,showPassword=false;

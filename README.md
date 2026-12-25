@@ -1,24 +1,26 @@
-# BartoliniCYDos v0.1.1 - poprawka dla Twojej CYD
+# BartoliniCYDos v0.2.0 - duża paczka integracyjna
 
 ## Instalacja
-1. Rozpakuj ZIP do `Dokumenty/Arduino`, otwórz `BartoliniCYDos/BartoliniCYDos.ino`.
-2. Wybierz `ESP32 Dev Module`, swój port COM i Upload Speed 115200.
-3. Pozostaw **swój działający** `TFT_eSPI/User_Setup.h` z `ST7789_DRIVER`. Niczego w nim nie zmieniaj.
-4. Biblioteki: `TFT_eSPI` i `XPT2046_Touchscreen`, które masz z działającego testu. Nie trzeba LVGL.
-5. Kliknij **Weryfikuj**. Jeśli przejdzie, wgraj szkic.
-6. Na pierwszym uruchomieniu dotknij oznaczonych punktów TOP LEFT i BOTTOM RIGHT. To zapisze kalibrację dla orientacji.
-7. `System` pokazuje wynik wykrywania SD; na karcie powinien powstać `/bartolini/test.txt`.
+- Rozpakuj cały folder `BartoliniCYDos` i **zastąp wszystkie stare pliki** w folderze projektu (po zapisaniu kopii w Git).
+- Otwórz `BartoliniCYDos.ino` w Arduino IDE. Płytka `ESP32 Dev Module`, port swojej CYD, Upload Speed 115200.
+- Biblioteki: Twoje już działające `TFT_eSPI` (ST7789 w `User_Setup.h`) oraz `XPT2046_Touchscreen`. Nie zmieniaj `User_Setup.h`, LVGL nie jest wymagane.
+- Najpierw kliknij **Weryfikuj**. Kod nie został skompilowany na Twojej wersji ESP32 core ani przetestowany fizycznie w tym środowisku.
 
-## Ważne
-- microSD i dotyk mają osobne przewody, ale używają tego samego kontrolera VSPI. Dlatego **w tej wersji karta jest sprawdzana przy starcie**, a później kontroler oddajemy dotykowi. Lista zakupów zapisuje się w pamięci NVS ESP32. Stały dostęp SD + dotyk dopracujemy później.
-- `Settings` pozwala zmienić orientację, ponownie skalibrować dotyk i ręcznie wejść w Deep Sleep. Wybudzanie BOOT/GPIO0 należy sprawdzić na USB; RST zawsze restartuje płytkę.
-- Ekrany Flight/Storm Radar, BartoliniMap, Smart Home, Spotify i Games są **szkieletami**. Nie pobierają jeszcze danych online, nie uruchamiają Doom ani synchronizacji.
-- Wi-Fi: Monitor portu szeregowego 115200, polecenie `WIFI:ssid|password`. Nie udostępniaj hasła w rozmowie ani repozytorium.
-- Lokalizacja: `CITY:0` do `CITY:4`, albo przycisk w BartoliniMap. Pełne wyszukiwanie dowolnego miejsca jest zaplanowane.
-- Bezpieczny stan: nie ma automatycznego Deep Sleep. Po 2 minutach ekran robi się czarny, dotknięcie przywraca menu.
+## Nowe funkcje
+- Dwa motywy (CYD Modern / Amber Cockpit), zapamiętywanie w NVS.
+- Wi-Fi: skan na ekranie, wybór sieci, ekranowa klawiatura, próba połączenia (9 s), zapamiętanie do 3 ostatnich udanych sieci. Po starcie automatyczna próba połączenia z ostatnią. `Usun` czyści zapisane sieci.
+- Zakupy: dodawanie produktów przez ekranową klawiaturę, zaznaczanie, zapis w NVS (do 12 produktów; widoczne pierwsze 6).
+- Lokalizacje: Gdynia, Sopot, Warszawa, Kraków, Gdańsk. Mapę można przełączać przyciskiem.
+- Nadal: orientacja, osobna kalibracja dla obu orientacji, SD test na starcie, Deep Sleep/BOOT wake.
 
-## Archiwizacja
-Zachowuj **cały** folder projektu, nie tylko `.ino`. Do udostępnienia spakuj folder jako ZIP. Git skonfigurujemy później. Nie zapisuj sekretów w kodzie.
+## Znane ograniczenia
+- **Klawiatura v0.2.0 jest wersją wstępną**: litery, cyfry, wybrane znaki specjalne (`123` / `ABC`), spacja, kasowanie i wielkie litery. Nie obsługuje jeszcze wszystkich znaków ani polskich liter.
+- Zapisane hasła Wi-Fi są w NVS bez gwarancji szyfrowania; nie udostępniaj zrzutów pamięci Flash.
+- Połączenie z zapisanymi sieciami: obecnie automatycznie tylko z ostatnią siecią. Pozostałe zapisane profile są zachowane, ale automatyczne przełączanie wymaga dalszej logiki.
+- Dotyk i SD mają różne przewody, ale współdzielą VSPI. SD jest testowana na starcie, a potem kontroler należy do dotyku. Lista zakupów zapisuje się w NVS.
+- Ekrany pogody, FlightTracker, StormTracker, BartoliniMap online, Smart Home, Spotify, BartoliniLink i Doom nadal nie mają rzeczywistych integracji. Brak fikcyjnych danych LIVE.
+- Długie nazwy sieci i produktów mogą wykraczać poza kafelki; to element do dopracowania w następnej iteracji.
+- Interfejs jest **nową wersją wizualną opartą na wspólnej palecie i przyciskach**, ale jeszcze nie odpowiada w pełni makietom. Grafiki i ikony będą kolejnym etapem.
 
-## Jeśli coś nie działa
-Prześlij pierwszy czerwony komunikat kompilatora i wersję ESP32 core. Na Twoim zdjęciu widać Arduino ESP32 core 4.0.0; ta wersja może wymagać dalszych poprawek. Kod nie został skompilowany na fizycznym CYD w tym środowisku.
+## GitHub Desktop
+Zachowaj działającą wersję `v0.1.1` w historii Git. Po weryfikacji nowego projektu zrób commit `BartoliniCYDos v0.2.0`, a po udanym wgraniu `Push origin`. Nie dodawaj sekretów do repozytorium.

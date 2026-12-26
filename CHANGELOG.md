@@ -1,4 +1,10 @@
 # Historia zmian
+## v0.4.0
+- Menu oddzielone od Ustawień, ikony WMO, jasność ręczna/AUTO.
+- RGB aktywność/czuwanie, wygaszenie podświetlenia, gry Snake/Pong/Memory.
+- Usuwanie zakupów, grafika radaru bez fałszywych danych.
+
+# Historia zmian
 ## v0.3.0
 - Nowy pulpit z dwoma roznymi kompozycjami CYD Modern i Amber Cockpit.
 - Open-Meteo: realna pogoda i odswiezanie co 15 minut.

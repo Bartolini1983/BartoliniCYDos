@@ -1,3 +1,22 @@
+# BartoliniCYDos v0.4.0 - pakiet UI / Arcade / Power
+
+**Baza:** v0.3.0 potwierdzona przez Bartka. Nie zmieniaj TFT_eSPI/User_Setup.h. Płytka ESP32 Dev Module, ST7789, osobny XPT2046. Biblioteki bez zmian.
+
+## Zmiany
+- Osobne Menu aplikacji i Ustawienia; nawigacja dolna prowadzi do Menu.
+- Prawdziwe ikony pogody rysowane według kodów WMO z Open-Meteo.
+- Ręczna jasność 10-100% (GPIO21) i AUTO na GPIO34. Włącz AUTO dopiero po sprawdzeniu reakcji fotorezystora.
+- ACTIVE: RGB zielona. STANDBY: podświetlenie 0%, RGB czerwona oddycha. Deep Sleep: BOOT wybudza, RGB nie pulsuje.
+- Gry Snake, Pong, Memory, dotykowe sterowanie. Ograniczenia FPS wynikają z TFT_eSPI.
+- Zakupy: przycisk X z prawej strony pozycji usuwa ją. Pozostałe funkcje zapisu NVS zachowane.
+- Radar: graficzna siatka i skan, **bez wymyślonych obiektów**. Integracja rzeczywistych samolotów i wyładowań pozostaje w planie.
+- Dwa pulpity: Modern i Amber, różne kompozycje oraz palety.
+
+## Uwaga
+- Nie twierdzimy, że radar pokazuje rzeczywiste samoloty i burze. Do tego potrzebne są działające źródła API i sprawdzony format danych.
+- Wgrywanie: rozpakuj ZIP, skopiuj wszystkie pliki do folderu repozytorium, Weryfikuj, wgraj. Nie rób Push przed testem.
+- Kod wymaga kompilacji na Twojej instalacji Arduino ESP32 core 4.0.0; nie był testowany fizycznie w tym środowisku.
+
 # BartoliniCYDos v0.3.0
 
 **Paczka oparta na v0.2.0 z zachowaniem WiFi Manager, NVS, dotyku, SD test i Deep Sleep.**
